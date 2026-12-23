@@ -60,10 +60,32 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 
 - Records with a country tag and an annotated DHFR protein: **353**, of which **340** cover all four positions with no unknown residue ("usable").
 - Three records (MZ485745.1, MZ485724.1, MZ485730.1) were skipped because of invalid amino acid characters.
-- **Kenya and Ghana records had no protein annotation** (Kenya 60 tagged, Ghana 6, with 0 annotated proteins). They were recovered by six-frame translation of the nucleotide sequence and kept only if the translation matched 3D7 at 80% identity or better over at least 40 residues. This recovered **35 records (30 usable)**: Kenya 26, Ghana 6, Uganda 3. Of Kenya's 60 tagged records, 34 did not pass the filter; the reason has not been verified.
+- **Kenya and Ghana records had no protein annotation** (Kenya 60 tagged, Ghana 6, with 0 annotated proteins). They were recovered by six-frame translation of the nucleotide sequence and kept only if the translation matched 3D7 at 80% identity or better over at least 40 residues. This recovered **35 records (30 usable)**: Kenya 26, Ghana 6, Uganda 3. Of Kenya's 60 tagged records, 34 did not pass the filter because they are *dhps* sequences from the same study (their record descriptions name DHPS), which is the correct outcome.
 - Recovered haplotypes were IRNI (25), IRNL (2), and single records of FGNI, ICNI and IRNM. FGNI and IRNM contain residues that are not among the four recognised resistance changes. Inspecting their alignments found no misalignment (see Results), and both are excluded from the frequency calculations.
 
 **Region assignment:** Africa (Nigeria, Ghana, Kenya, Uganda, Senegal, Cameroon, Malawi, Mozambique, Gabon, Tanzania, Mali), Asia (Thailand, Cambodia, Myanmar, Vietnam, Laos), South America (Peru, Colombia, Brazil), and "Other" for any other country tag (largely China in the current data).
+
+## Source studies
+
+The three largest sources of the expanded dataset were read to see how their sequences were produced and whether the subset used here resembles each paper's reported results. The subsets are the first 60 records NCBI returned for each country, not random samples.
+
+**Myanmar: Mandalay region (60 records used).** Molecular profiles of multiple antimalarial drug resistance markers in *P. falciparum* and *P. vivax*, Mandalay region, *Microorganisms* 2022. Finger-prick blood was collected in 2015 from patients before treatment, in four townships around Mandalay (low-transmission setting). There were 129 *P. falciparum* isolates; *pfdhfr* was amplified in 95 by nested PCR, cloned and Sanger-sequenced (at least three clones per fragment). The *pfdhfr* GenBank accessions are OM981569 to OM981663.
+
+| Haplotype (codons 51, 59, 108, 164) | Paper (n = 95) | This analysis (n = 60) |
+|--------------------------------------|----------------|------------------------|
+| IRNL | 47.4% | 40.0% |
+| NRNL | 24.2% | 28.3% |
+| IRNI | 22.1% | 25.0% |
+| NRNI | 5.3% | 6.7% |
+| I164L (any haplotype) | 71.6% | 68.3% |
+
+The subset agrees with the paper to within about 7 percentage points for every haplotype, which supports the alignment and calling pipeline. The 60 records used are accessions OM981604 to OM981663, inside the paper's range, so they are 60 of its 95 *pfdhfr* sequences (the highest-numbered 60, not a random draw). The paper reports the collection year (2015), which is missing from the GenBank records.
+
+**Thailand (60 records used).** The GenBank records cite *Disparate patterns of natural selection on the dihydrofolate reductase-thymidylate synthase...*. This is probably the study published as *Contrasting evolutionary trajectories of pyrimethamine resistance in human and zoonotic malaria parasites*, *Malaria Journal* 2026: it analysed 241 *P. falciparum* patients with symptomatic malaria in Thailand, and NCBI has 242 records tagged Thailand. This identification is not confirmed. The paper states that the quadruple mutant IRNL is common and indicates strong directional selection; the abstract page gives no frequencies, sites or dates. In this analysis the first 60 Thai records are 71.7% IRNI and 28.3% IRNL, which looks different from the paper's description. The most likely reason is that only the first 60 of about 242 records were used, but this has not been tested.
+
+**Kenya: Busia County (22 usable records).** *Persistent and circulating Plasmodium falciparum dhfr and dhps mutations in Busia County, Western Kenya*, *Pathogens* 2026, 15, 233. Patients with symptomatic malaria at Matayos Sub-County Hospital were enrolled from November 2024 to January 2025 (66 enrolled, 61 with *dhfr* results). Targeted PCR and bidirectional Sanger sequencing were used; potential minor alleles were excluded and reads with more than 5% unresolved nucleotides were filtered out. Codons 50, 51, 59, 108 and 164 were scored. The paper reports (n = 61): N51I 85.2%, C59R 75.4%, S108N 32.8%, S108T 19.7% (always with N51I and C59R) and I164L 18.0% (only on an S108T background); the classical quadruple mutant (N51I, C59R, S108N, I164L) was not observed. It lists no GenBank accession numbers; its data statement points to a Zenodo record.
+
+**The Kenyan records here do not match the paper.** All 22 usable Kenyan records carry N at codon 108 and none carry T, whereas the paper reports codon 108 mutated in 52.5% of isolates, so about 47.5% should be wild-type S, and reports I164L only with S108T (our two I164L records have N at 108). The Kenyan records also average 3.4 extra amino-acid changes per record, against 0 to 0.13 in the six largest studies. Until this is explained, the Kenyan results are treated as unreliable. Further checks: the 26 Kenyan *dhfr* records contain no ambiguous bases, and the 34 Kenyan records that failed the identity filter are *dhps* sequences from the same study (their record descriptions name DHPS), so they were correctly rejected. At least 24 of the 26 *dhfr* records carry N at codon 108, yet the paper reports S108N in only 20 of 61 isolates, so the records cannot all be among the isolates the paper describes. This assumes the codon 108 calls are right: the alignment around codons 45 to 66 and 159 to 170 was inspected for two records, but not yet around codon 108. Possible causes, none yet tested: the deposited sequences differ from the analysed isolates, the six-frame translation used to recover them introduced errors, or the records are mislabelled.
 
 ## Methods
 
@@ -82,7 +104,7 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 
 **Stage 1 (pipeline test, n = 8).** All 8 Southeast Asian isolates carry N51I + C59R + S108N, and 4 of the 8 also carry I164L. This confirmed that the pipeline works; the sample is too small and too narrow to say anything about a population.
 
-**Stage 2, regional comparison (exploratory).** Includes the recovered Kenya, Ghana and Uganda records. 370 records were usable; 2 more (PX929349.1 FGNI and PX929368.1 IRNM, both from Kenya and both recovered from nucleotide) were set aside for unusual residues, leaving 368 records.
+**Stage 2, regional comparison (exploratory).** Includes the recovered Kenya, Ghana and Uganda records. 370 records were usable; 2 more (PX929349.1 FGNI and PX929368.1 IRNM, both from Kenya and both recovered from nucleotide) were set aside for unusual residues, leaving 368 records. **Read these figures together with the Source studies section: they use only the first 60 records per country, and the Kenyan records do not match their source paper.**
 
 | Region | n | IRNI, all records (95% CI) | I164L, all records (95% CI) | IRNI, capped at 10 per study (median, range over 1,000 draws) | I164L, capped (median, range) |
 |--------|---|----------------------------|-----------------------------|---------------------------------------------------------------|-------------------------------|
@@ -111,7 +133,7 @@ The first interval in each pair is a Wilson 95% confidence interval that treats 
 **What the checks show**
 
 - **Africa is stable.** Nearly all records are the triple mutant and I164L is rare, with or without the cap (capped median 1.7%, range 0.0 to 5.1). The records come from 8 study groups in 5 countries, with Nigeria contributing 4.
-- **I164L in the African records appears only in the Uganda and Kenya studies** (2 of 45 and 2 of 22 records). None of the roughly 120 Nigerian, 6 Ghanaian or 1 Cameroonian records carry it. These are very small counts (4 records in total), so this is a hypothesis to test with more data, not a finding.
+- **I164L in the African records appears only in the Uganda study (2 of 45 records) and in two Kenyan records whose reliability is in question** (see Source studies). None of the roughly 120 Nigerian, 6 Ghanaian or 1 Cameroonian records carry it. These counts are too small to say anything about East versus West Africa.
 - **The two Asian studies differ strongly.** I164L is 68.3% in the Myanmar study and 28.3% in the Thailand study; the triple mutant is 25.0% and 71.7%. The pooled "Asia" figure of about 48 to 50% is only the mix of these two studies and has no regional meaning. Asia should be reported by study, not as one number.
 - **A single capped draw can mislead.** Two separate single draws gave 30% and 50% for Asian I164L; the 1,000-draw range is 30 to 65%.
 - **"Other" is one study** (54 records tagged China) and is a single study's result, not a region.
@@ -139,7 +161,7 @@ In the chart, IRNI (green) dominates every country except Myanmar. The wild-type
 - **One dominant sequence:** a single IRNI sequence (IRNI_003) is shared by 245 records from several countries, including Nigeria and Thailand.
 - **I164L cluster:** NRNL_036 (16 Myanmar records) and IRNL_027 (41 records from Myanmar, Thailand and Uganda) sit together. The same 114-residue sequence appearing in three countries is consistent with a shared resistant lineage, but the window is too short to separate shared ancestry from independent origin.
 - **IRNL is not a single clade:** one Kenyan IRNL sequence (IRNL_029) sits inside the Kenyan cluster, apart from the Asian IRNL group (single tip, so only suggestive).
-- **Kenya contributes about 19 unique sequences of one record each, with long branches**, and the two Ghanaian tips group among them. The extra changes are concentrated in one study: the Kenyan study (22 records) averages 3.4 changes outside the four resistance codons per record, and 86% of its records have at least one (table below). Whether this reflects real sequence diversity or the sequencing method and quality could not be determined without reading the source paper. Kenyan and Ghanaian records were both recovered from nucleotide sequences, but the six Ghanaian records average only 0.67 extra changes, so the recovery method alone does not explain the Kenyan excess (small sample).
+- **Kenya contributes about 19 unique sequences of one record each, with long branches**, and the two Ghanaian tips group among them. The extra changes are concentrated in one study: the Kenyan study (22 records) averages 3.4 changes outside the four resistance codons per record, and 86% of its records have at least one (table below). The source paper does not explain it and the records do not match its genotype counts (see Source studies), so the Kenyan branches should not be interpreted biologically. Kenyan and Ghanaian records were both recovered from nucleotide sequences, but the six Ghanaian records average only 0.67 extra changes, so the recovery method alone does not explain the Kenyan excess (small sample).
 - Of the other 33 variable codons in the window, most differ in a single record. Three records contain a premature stop codon (codons 84 and 134), which points to sequencing or translation artefacts.
 
 **Two records set aside for unusual residues (PX929349.1 and PX929368.1, both from Kenya, both recovered from nucleotide).** The alignment windows around the affected codons (45 to 66 and 159 to 170) contain no gaps and the flanking residues are identical to 3D7, so these are not misalignments: the translated sequences genuinely differ from 3D7 at these codons.
@@ -177,12 +199,13 @@ Whether these are real variants, sequencing errors or other artefacts cannot be 
 
 - **Convenience sample from public records.** Not a systematic or random sample, so no prevalence estimates and no population-level claims.
 - **Records from the same study are not independent.** The confidence intervals treat every record as independent, so they are likely too narrow. Roughly half of all records come from the six largest studies. Asia is represented by two studies and "Other" by one, so regional and study effects cannot be separated for those groups. A cap of 10 records per study was used as a sensitivity check and repeated over 1,000 random draws, because a single draw can mislead (two single draws gave 30% and 50% for Asian I164L). The two Asian studies also differ strongly from each other, so their pooled figure should not be quoted.
+- **First 60 records per country.** The expanded dataset takes the first records NCBI returns for each country. This truncates large studies (for example 60 of about 242 Thai records) and need not be representative: the Thai subset shows less IRNL than its paper describes. Country and region comparisons should be repeated with all records from each study.
 - **Uneven geography.** Africa is mainly Nigeria and Uganda; several countries returned no records; Kenya and Ghana contribute few records after recovery.
-- **Missing metadata.** 60 downloaded records have no country; year is missing for all Asian records and about a quarter of African ones, so no time trends or like-for-like period comparison.
+- **Missing metadata.** 60 downloaded records have no country; year is missing for all Asian records and about a quarter of African ones, so no time trends or like-for-like period comparison. The Myanmar paper reports collection in 2015 and the Kenyan paper from November 2024 to January 2025, but these dates are not in the GenBank records.
 - **"Other" (largely China).** The country tag is taken as submitted. The study titles for these records have not yet been checked, so no explanation for their origin is offered.
-- **Recovered records** rely on six-frame translation and an identity filter that I chose; 34 of Kenya's 60 records failed it for reasons not yet verified.
+- **Recovered records** rely on six-frame translation and an identity filter that I chose; 34 of Kenya's 60 records failed it because they are *dhps* sequences, not *dhfr* (verified from their record descriptions).
 - **Two unusual records** (FGNI and IRNM, both Kenya, both recovered from nucleotide) differ from 3D7 at codons outside the recognised resistance changes. Their alignments are clean, but it is unknown whether they are real variants or sequencing artefacts, so they are excluded from the frequency calculations.
-- Some Asian records may come from drug-susceptibility testing sets rather than random field samples.
+- The two Asian studies are patient surveys (Myanmar, 2015; Thailand, symptomatic patients), not drug-susceptibility test sets. The laboratory isolates used in Stage 1 have no country tag and are not in the expanded dataset.
 - **The tree is descriptive, not a reconstruction of ancestry.** It covers only 114 residues, resistance mutations can arise independently in different lineages, distances are simple proportions of differing residues, and many tips are single records with rare changes that may be sequencing artefacts. Rooting on 3D7 forces the least-mutated sequences towards the root. Branch lengths are short (the longest is about 9% difference). The Kenyan study carries far more extra changes per record than any other, so its long branches may not be biological.
 - The window starts at codon 51, so codon 50 (scored for C50R in some studies) and codon 16 are not covered.
 - Only *pfdhfr* is analysed. SP resistance also involves *pfdhps*, which is not covered.
@@ -203,7 +226,11 @@ Whether these are real variants, sequencing errors or other artefacts cannot be 
 - [x] Frequency tables with 95% confidence intervals (by region, capped, and by study) and a haplotype figure by country
 - [x] Reference-guided alignment (codons 51 to 164) and neighbour-joining tree rooted on 3D7
 - [x] Check where extra changes outside the four codons are concentrated (the Kenyan study, not the recovered records as a whole)
-- [ ] Read the Kenyan source paper to see how the sequences were produced
+- [x] Read the three main source papers (Myanmar, Thailand, Kenya) and compare with the subsets used
+- [x] Inspect the Kenyan records: the dropped ones are *dhps*; the kept ones are *dhfr* with no ambiguous bases
+- [ ] Check codon 108 in the Kenyan records and compare per-isolate calls with the paper's published dataset (Zenodo, per its data statement)
+- [x] Confirm that the Myanmar records fall in accessions OM981569 to OM981663 (they are OM981604 to OM981663)
+- [ ] Re-download all records for each country instead of the first 60, then rerun every analysis and update the numbers
 - [ ] Optional: repeat the tree without the Kenyan study to confirm the other relationships hold
 - [ ] Optional: colour the tree tips by haplotype and add a legend; drop stop-codon records and rerun
 - [ ] Optional: map the four residues onto a PfDHFR-TS structure (for example PDB 4DPH)
@@ -233,6 +260,9 @@ Python, Biopython (Entrez, SeqIO, PairwiseAligner), pandas, statsmodels, matplot
 
 - Yuthavong Y, et al. Malarial dihydrofolate reductase as a paradigm for drug development against a resistance-compromised target. *Proc Natl Acad Sci USA* 109:16823-16828 (2012). doi:10.1073/pnas.1204556109
 - Understanding the pyrimethamine drug resistance mechanism via combined molecular dynamics and dynamic residue network analysis. PubMed Central article PMC7070769 (describes the stepwise single, double, triple (N51I+C59R+S108N and C59R+S108N+I164L) and quadruple mutants).
+- Molecular profiles of multiple antimalarial drug resistance markers in *Plasmodium falciparum* and *Plasmodium vivax* in the Mandalay region, Myanmar. *Microorganisms* 10:2021 (2022). doi:10.3390/microorganisms10102021
+- Persistent and circulating *Plasmodium falciparum* dhfr and dhps mutations in Busia County, Western Kenya. *Pathogens* 15:233 (2026).
+- Contrasting evolutionary trajectories of pyrimethamine resistance in human and zoonotic malaria parasites. *Malaria Journal* 25:161 (2026). doi:10.1186/s12936-026-05841-z (probable source of the Thai records; identification not confirmed)
 - Susceptibility of Southeast Asian *Plasmodium falciparum* isolates to P218. *Int J Antimicrob Agents* (2023), article 106838. Source study cited by the Stage 1 isolate records.
 
 ## About
