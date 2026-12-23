@@ -76,6 +76,7 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 7. Calculate the share of records with each haplotype or mutation per region, with 95% Wilson confidence intervals.
 8. Group records by source study (title of the first linked publication, or the submission text when there is none) and repeat the regional comparison after capping each study at 10 randomly chosen records (one draw, then 1,000 repeated draws reporting the 2.5th, 50th and 97.5th percentiles of each draw's regional share), to test whether a few large studies drive the pattern.
 9. Set aside records whose four residues are not one of the expected wild-type or resistant forms (N/I at 51, C/R at 59, S/N at 108, I/L at 164) and report them separately. This is an exploratory rule and also excludes rare but real variants.
+10. Tree: project each record onto 3D7 reference positions 51 to 164 (114 residues) using its pairwise alignment to the reference (reference-guided alignment; insertions relative to 3D7 are ignored). Keep records with at least 95% of columns holding a real residue, collapse identical sequences into one tip, compute the proportion of differing residues over columns where both sequences have a residue, build a neighbour-joining tree with Biopython, and root it on the 3D7 reference.
 
 ## Results so far
 
@@ -130,6 +131,17 @@ The first interval in each pair is a Wilson 95% confidence interval that treats 
 
 In the chart, IRNI (green) dominates every country except Myanmar. The wild-type haplotype NCSI appears in a small share of Nigerian and Chinese records, ICNI (N51I + S108N, without C59R) in a small share of Uganda, Kenya and China records, and the I164L haplotypes (IRNL, NRNL) are prominent only in Myanmar and Thailand, with a small share of IRNL in Uganda and Kenya.
 
+**Neighbour-joining tree of codons 51 to 164.** All 368 usable records plus the 3D7 reference (369 sequences) cover the whole window and collapse to **37 unique sequences**.
+
+![Neighbour-joining tree of codons 51 to 164](pfdhfr_tree.png)
+
+- **Order from the root:** wild-type (NCSI, 3D7) at the root, then the N51I + S108N double mutant (ICNI), then the triple-mutant cluster (IRNI), then the I164L haplotypes (IRNL, NRNL). This matches the stepwise accumulation of resistance mutations described in the literature.
+- **One dominant sequence:** a single IRNI sequence (IRNI_003) is shared by 245 records from several countries, including Nigeria and Thailand.
+- **I164L cluster:** NRNL_036 (16 Myanmar records) and IRNL_027 (41 records from Myanmar, Thailand and Uganda) sit together. The same 114-residue sequence appearing in three countries is consistent with a shared resistant lineage, but the window is too short to separate shared ancestry from independent origin.
+- **IRNL is not a single clade:** one Kenyan IRNL sequence (IRNL_029) sits inside the Kenyan cluster, apart from the Asian IRNL group (single tip, so only suggestive).
+- **Kenya contributes about 19 unique sequences of one record each, with long branches**, and the two Ghanaian tips group among them. The extra changes are concentrated in one study: the Kenyan study (22 records) averages 3.4 changes outside the four resistance codons per record, and 86% of its records have at least one (table below). Whether this reflects real sequence diversity or the sequencing method and quality could not be determined without reading the source paper. Kenyan and Ghanaian records were both recovered from nucleotide sequences, but the six Ghanaian records average only 0.67 extra changes, so the recovery method alone does not explain the Kenyan excess (small sample).
+- Of the other 33 variable codons in the window, most differ in a single record. Three records contain a premature stop codon (codons 84 and 134), which points to sequencing or translation artefacts.
+
 **Two records set aside for unusual residues (PX929349.1 and PX929368.1, both from Kenya, both recovered from nucleotide).** The alignment windows around the affected codons (45 to 66 and 159 to 170) contain no gaps and the flanking residues are identical to 3D7, so these are not misalignments: the translated sequences genuinely differ from 3D7 at these codons.
 
 | Accession | Differences from 3D7 at the four codons | Haplotype |
@@ -138,6 +150,22 @@ In the chart, IRNI (green) dominates every country except Myanmar. The wild-type
 | PX929368.1 | N51I, C59R and S108N (triple mutant) plus I164M | IRNM |
 
 Whether these are real variants, sequencing errors or other artefacts cannot be decided from the records alone. They are excluded from the frequency calculations and reported here for transparency. I164M is not the recognised I164L change, so adding PX929368.1 would not change any I164L count.
+
+**Changes outside the four resistance codons, by study** (relative to the most common residue at each codon in codons 51 to 164):
+
+| Study | Records | With at least one extra change | Mean extra changes per record |
+|-------|---------|-------------------------------|-------------------------------|
+| Kenya: persistent and circulating dhfr and dhps mutations | 22 | 86.4% | 3.36 |
+| Nigeria: epidemiology and molecular characterization of SP resistance | 14 | 57.1% | 0.57 |
+| Ghana: putative molecular markers | 6 | 50.0% | 0.67 |
+| Nigeria: direct submission (2025) | 2 | 50.0% | 0.50 |
+| Myanmar: molecular profiles of multiple antimalarial drug resistance markers | 60 | 11.7% | 0.13 |
+| Nigeria: molecular determinants of SP resistance | 44 | 2.3% | 0.02 |
+| Uganda: direct submission (UCSF) | 45 | 2.2% | 0.02 |
+| Thailand: disparate patterns of natural selection on DHFR-TS | 60 | 0.0% | 0.00 |
+| Nigeria: molecular epidemiology and evolution of drug-resistant gene | 60 | 0.0% | 0.00 |
+| China: polymorphism of drug resistance genes dhfr and dhps | 54 | 0.0% | 0.00 |
+| Cameroon: direct submission (2023) | 1 | 0.0% | 0.00 |
 
 **Composition and coverage of the current data**
 
@@ -155,6 +183,8 @@ Whether these are real variants, sequencing errors or other artefacts cannot be 
 - **Recovered records** rely on six-frame translation and an identity filter that I chose; 34 of Kenya's 60 records failed it for reasons not yet verified.
 - **Two unusual records** (FGNI and IRNM, both Kenya, both recovered from nucleotide) differ from 3D7 at codons outside the recognised resistance changes. Their alignments are clean, but it is unknown whether they are real variants or sequencing artefacts, so they are excluded from the frequency calculations.
 - Some Asian records may come from drug-susceptibility testing sets rather than random field samples.
+- **The tree is descriptive, not a reconstruction of ancestry.** It covers only 114 residues, resistance mutations can arise independently in different lineages, distances are simple proportions of differing residues, and many tips are single records with rare changes that may be sequencing artefacts. Rooting on 3D7 forces the least-mutated sequences towards the root. Branch lengths are short (the longest is about 9% difference). The Kenyan study carries far more extra changes per record than any other, so its long branches may not be biological.
+- The window starts at codon 51, so codon 50 (scored for C50R in some studies) and codon 16 are not covered.
 - Only *pfdhfr* is analysed. SP resistance also involves *pfdhps*, which is not covered.
 
 ## Roadmap
@@ -171,7 +201,11 @@ Whether these are real variants, sequencing errors or other artefacts cannot be 
 - [x] Inspect the alignments of FGNI and IRNM (no misalignment found; kept out of frequencies and reported separately)
 - [ ] Check the source studies for the "Other" (China) records
 - [x] Frequency tables with 95% confidence intervals (by region, capped, and by study) and a haplotype figure by country
-- [ ] Multiple sequence alignment and phylogenetic tree coloured by haplotype
+- [x] Reference-guided alignment (codons 51 to 164) and neighbour-joining tree rooted on 3D7
+- [x] Check where extra changes outside the four codons are concentrated (the Kenyan study, not the recovered records as a whole)
+- [ ] Read the Kenyan source paper to see how the sequences were produced
+- [ ] Optional: repeat the tree without the Kenyan study to confirm the other relationships hold
+- [ ] Optional: colour the tree tips by haplotype and add a legend; drop stop-codon records and rerun
 - [ ] Optional: map the four residues onto a PfDHFR-TS structure (for example PDB 4DPH)
 - [ ] Clean the notebook so it reruns from top to bottom
 
@@ -181,7 +215,8 @@ Whether these are real variants, sequencing errors or other artefacts cannot be 
 |------|-------------|
 | `01_pfdhfr_analysis.ipynb` | Analysis notebook (Google Colab) |
 | `haplotypes_by_country.png` | Stacked bar chart of haplotype composition by country |
-| `data/` | GenBank files (reference, isolates, expanded and by-country downloads) and the mutation tables generated by the notebook |
+| `pfdhfr_tree.png` | Neighbour-joining tree of the 37 unique sequences in codons 51 to 164 |
+| `data/` | Tree files (`pfdhfr_tree.nwk`, `tree_tips.csv`, `window_51_164_unique.fasta`), GenBank files (reference, isolates, expanded and by-country downloads) and the mutation tables generated by the notebook |
 | `LICENSE` | MIT |
 
 ## How to run
