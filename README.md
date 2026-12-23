@@ -61,7 +61,7 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 - Records with a country tag and an annotated DHFR protein: **353**, of which **340** cover all four positions with no unknown residue ("usable").
 - Three records (MZ485745.1, MZ485724.1, MZ485730.1) were skipped because of invalid amino acid characters.
 - **Kenya and Ghana records had no protein annotation** (Kenya 60 tagged, Ghana 6, with 0 annotated proteins). They were recovered by six-frame translation of the nucleotide sequence and kept only if the translation matched 3D7 at 80% identity or better over at least 40 residues. This recovered **35 records (30 usable)**: Kenya 26, Ghana 6, Uganda 3. Of Kenya's 60 tagged records, 34 did not pass the filter; the reason has not been verified.
-- Recovered haplotypes were IRNI (25), IRNL (2), and single records of FGNI, ICNI and IRNM. FGNI and IRNM contain residues not known as resistance changes and may be misalignments; they are being treated as unverified.
+- Recovered haplotypes were IRNI (25), IRNL (2), and single records of FGNI, ICNI and IRNM. FGNI and IRNM contain residues that are not among the four recognised resistance changes. Inspecting their alignments found no misalignment (see Results), and both are excluded from the frequency calculations.
 
 **Region assignment:** Africa (Nigeria, Ghana, Kenya, Uganda, Senegal, Cameroon, Malawi, Mozambique, Gabon, Tanzania, Mali), Asia (Thailand, Cambodia, Myanmar, Vietnam, Laos), South America (Peru, Colombia, Brazil), and "Other" for any other country tag (largely China in the current data).
 
@@ -74,38 +74,86 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 5. Map reference positions 51, 59, 108 and 164 onto each sequence, record the residue found, and build the four-letter haplotype.
 6. Mark a record "usable" if all four positions are covered and none is X.
 7. Calculate the share of records with each haplotype or mutation per region, with 95% Wilson confidence intervals.
-8. Sensitivity check (in progress): repeat the regional comparison after capping each source study at 10 records, to test whether a few large studies drive the pattern.
+8. Group records by source study (title of the first linked publication, or the submission text when there is none) and repeat the regional comparison after capping each study at 10 randomly chosen records (one draw, then 1,000 repeated draws reporting the 2.5th, 50th and 97.5th percentiles of each draw's regional share), to test whether a few large studies drive the pattern.
+9. Set aside records whose four residues are not one of the expected wild-type or resistant forms (N/I at 51, C/R at 59, S/N at 108, I/L at 164) and report them separately. This is an exploratory rule and also excludes rare but real variants.
 
 ## Results so far
 
 **Stage 1 (pipeline test, n = 8).** All 8 Southeast Asian isolates carry N51I + C59R + S108N, and 4 of the 8 also carry I164L. This confirmed that the pipeline works; the sample is too small and too narrow to say anything about a population.
 
-**Stage 2, preliminary regional comparison.** Annotated-protein records only, before Kenya and Ghana recovery and before the per-study check:
+**Stage 2, regional comparison (exploratory).** Includes the recovered Kenya, Ghana and Uganda records. 370 records were usable; 2 more (PX929349.1 FGNI and PX929368.1 IRNM, both from Kenya and both recovered from nucleotide) were set aside for unusual residues, leaving 368 records.
 
-| Region | n usable | Triple mutant IRNI (95% CI) | I164L present (95% CI) |
-|--------|----------|-----------------------------|------------------------|
-| Africa | 166 | 91.6% (86-95) | 1.2% (0-4) |
-| Asia | 120 | 48.3% (40-57) | 48.3% (40-57) |
-| Other | 54 | 77.8% (65-87) | 0.0% (0-7) |
+| Region | n | IRNI, all records (95% CI) | I164L, all records (95% CI) | IRNI, capped at 10 per study (median, range over 1,000 draws) | I164L, capped (median, range) |
+|--------|---|----------------------------|-----------------------------|---------------------------------------------------------------|-------------------------------|
+| Africa | 194 | 91.2% (86-94) | 2.1% (1-5) | 93.2% (86.4-98.3) | 1.7% (0.0-5.1) |
+| Asia | 120 | 48.3% (40-57) | 48.3% (40-57) | 50.0% (30-65) | 50.0% (30-65) |
+| Other | 54 | 77.8% (65-87) | 0.0% (0-7) | 80.0% (50-100) | 0.0% (0-0) |
 
-- In the African records almost every sequence is the triple mutant and I164L is nearly absent.
-- About half of the Asian records carry I164L; the haplotype NRNL (C59R + S108N + I164L, without N51I) appears only among Asian records.
-- These figures will be updated after the recovered records and the per-study sensitivity check are included.
+The first interval in each pair is a Wilson 95% confidence interval that treats every record as independent. The capped ranges are the 2.5th to 97.5th percentile of the regional share across 1,000 random draws of at most 10 records per study (titles lowercased to merge near-duplicates, 89 records per draw: Africa 59, Asia 20, Other 10). They show sampling variation among records, not a confidence interval for any population.
+
+**Results by study (usable, expected residues only).**
+
+| Region | Country | Study | n | IRNI | I164L |
+|--------|---------|-------|---|------|-------|
+| Africa | Nigeria | Molecular epidemiology and evolution of drug-resistant gene | 60 | 93.3% | 0.0% |
+| Africa | Uganda | Direct submission, University of California San Francisco (no linked paper) | 45 | 84.4% | 4.4% |
+| Africa | Nigeria | Molecular determinants of sulphadoxine-pyrimethamine resistance | 44 | 93.2% | 0.0% |
+| Africa | Kenya | Persistent and circulating *P. falciparum* dhfr and dhps mutations | 22 | 86.4% | 9.1% |
+| Africa | Nigeria | Epidemiology and molecular characterization of SP resistance (two title spellings merged) | 14 | 100% | 0.0% |
+| Africa | Ghana | Putative molecular markers of *P. falciparum* resistance to antimalarial drugs | 6 | 100% | 0.0% |
+| Africa | Nigeria | Direct submission (2025), Central Research Laboratory | 2 | 100% | 0.0% |
+| Africa | Cameroon | Direct submission (2023), ICMR | 1 | 100% | 0.0% |
+| Asia | Myanmar | Molecular profiles of multiple antimalarial drug resistance markers | 60 | 25.0% | 68.3% |
+| Asia | Thailand | Disparate patterns of natural selection on DHFR-TS | 60 | 71.7% | 28.3% |
+| Other | China | Polymorphism of drug resistance genes dhfr and dhps | 54 | 77.8% | 0.0% |
+
+**What the checks show**
+
+- **Africa is stable.** Nearly all records are the triple mutant and I164L is rare, with or without the cap (capped median 1.7%, range 0.0 to 5.1). The records come from 8 study groups in 5 countries, with Nigeria contributing 4.
+- **I164L in the African records appears only in the Uganda and Kenya studies** (2 of 45 and 2 of 22 records). None of the roughly 120 Nigerian, 6 Ghanaian or 1 Cameroonian records carry it. These are very small counts (4 records in total), so this is a hypothesis to test with more data, not a finding.
+- **The two Asian studies differ strongly.** I164L is 68.3% in the Myanmar study and 28.3% in the Thailand study; the triple mutant is 25.0% and 71.7%. The pooled "Asia" figure of about 48 to 50% is only the mix of these two studies and has no regional meaning. Asia should be reported by study, not as one number.
+- **A single capped draw can mislead.** Two separate single draws gave 30% and 50% for Asian I164L; the 1,000-draw range is 30 to 65%.
+- **"Other" is one study** (54 records tagged China) and is a single study's result, not a region.
+- **The haplotype NRNL (C59R + S108N + I164L, without N51I) was found only in the Myanmar study** (17 of 60 records), and in no Thai, African or "Other" record. It corresponds to a recognised highly resistant triple-mutant combination that does not include N51I.
+- **I164L reaches Myanmar's total through two haplotypes:** 24 IRNL plus 17 NRNL records (41 of 60). In the Thailand study it appears only as IRNL (17 of 60).
+
+**Haplotypes in the two Asian studies (usable records):**
+
+| Study country | IRNI | IRNL | NRNI | NRNL | Total |
+|---------------|------|------|------|------|-------|
+| Myanmar | 15 | 24 | 4 | 17 | 60 |
+| Thailand | 43 | 17 | 0 | 0 | 60 |
+
+**Figure: haplotype composition by country** (countries with at least 5 usable records; the regional chart was dropped because pooling hides the differences between studies).
+
+![Haplotypes by country](haplotypes_by_country.png)
+
+In the chart, IRNI (green) dominates every country except Myanmar. The wild-type haplotype NCSI appears in a small share of Nigerian and Chinese records, ICNI (N51I + S108N, without C59R) in a small share of Uganda, Kenya and China records, and the I164L haplotypes (IRNL, NRNL) are prominent only in Myanmar and Thailand, with a small share of IRNL in Uganda and Kenya.
+
+**Two records set aside for unusual residues (PX929349.1 and PX929368.1, both from Kenya, both recovered from nucleotide).** The alignment windows around the affected codons (45 to 66 and 159 to 170) contain no gaps and the flanking residues are identical to 3D7, so these are not misalignments: the translated sequences genuinely differ from 3D7 at these codons.
+
+| Accession | Differences from 3D7 at the four codons | Haplotype |
+|-----------|------------------------------------------|-----------|
+| PX929349.1 | N51F and C59G, with S108N present and I164 unchanged | FGNI |
+| PX929368.1 | N51I, C59R and S108N (triple mutant) plus I164M | IRNM |
+
+Whether these are real variants, sequencing errors or other artefacts cannot be decided from the records alone. They are excluded from the frequency calculations and reported here for transparency. I164M is not the recognised I164L change, so adding PX929368.1 would not change any I164L count.
 
 **Composition and coverage of the current data**
 
-- Country tags with usable annotated records: Nigeria 120, Thailand 60, Myanmar 60, Uganda 57, China 54, Malawi 1, Cameroon 1. "Africa" therefore means mainly Nigeria and Uganda.
+- Country tags with usable annotated records: Nigeria 120, Thailand 60, Myanmar 60, Uganda 57, China 54, Malawi 1, Cameroon 1. Recovered records added Kenya, Ghana and Uganda. "Africa" therefore means mainly Nigeria and Uganda, with smaller contributions from Kenya, Ghana and Cameroon.
+- Largest contributing studies (records in the usable set): three studies with 60 records each, then 54, 45 (a direct submission from the University of California San Francisco with no linked paper), 44, 22, and several with 6 to 7. Two Nigerian study titles that differ only in capitalisation were merged (14 records) by lowercasing titles when grouping.
 - Collection year is available for 122 of 166 African records (2014 to 2020), for **none** of the 120 Asian records, and for all 54 "Other" records (all 2013).
 
 ## Limitations
 
 - **Convenience sample from public records.** Not a systematic or random sample, so no prevalence estimates and no population-level claims.
-- **Records from the same study are not independent.** The confidence intervals treat every record as independent, so they are likely too narrow. A per-study cap check is being done.
+- **Records from the same study are not independent.** The confidence intervals treat every record as independent, so they are likely too narrow. Roughly half of all records come from the six largest studies. Asia is represented by two studies and "Other" by one, so regional and study effects cannot be separated for those groups. A cap of 10 records per study was used as a sensitivity check and repeated over 1,000 random draws, because a single draw can mislead (two single draws gave 30% and 50% for Asian I164L). The two Asian studies also differ strongly from each other, so their pooled figure should not be quoted.
 - **Uneven geography.** Africa is mainly Nigeria and Uganda; several countries returned no records; Kenya and Ghana contribute few records after recovery.
 - **Missing metadata.** 60 downloaded records have no country; year is missing for all Asian records and about a quarter of African ones, so no time trends or like-for-like period comparison.
 - **"Other" (largely China).** The country tag is taken as submitted. The study titles for these records have not yet been checked, so no explanation for their origin is offered.
 - **Recovered records** rely on six-frame translation and an identity filter that I chose; 34 of Kenya's 60 records failed it for reasons not yet verified.
-- **Unusual haplotypes** (for example FGNI, IRNM) are unverified and set aside from frequency calculations until checked.
+- **Two unusual records** (FGNI and IRNM, both Kenya, both recovered from nucleotide) differ from 3D7 at codons outside the recognised resistance changes. Their alignments are clean, but it is unknown whether they are real variants or sequencing artefacts, so they are excluded from the frequency calculations.
 - Some Asian records may come from drug-susceptibility testing sets rather than random field samples.
 - Only *pfdhfr* is analysed. SP resistance also involves *pfdhps*, which is not covered.
 
@@ -117,10 +165,12 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 - [x] Record data provenance for Stage 1
 - [x] Expand the dataset with country-tagged records (up to 60 per country)
 - [x] Recover Kenya and Ghana records without protein annotation
-- [ ] Per-study sensitivity check (cap at 10 records per study)
-- [ ] Verify or exclude unusual haplotypes (FGNI, IRNM) by inspecting the alignments
+- [x] Per-study sensitivity check (cap at 10 records per study, single draw)
+- [x] Set aside unusual haplotypes (FGNI, IRNM), both Kenyan records recovered from nucleotide
+- [x] Repeat the capped comparison 1,000 times to get a range instead of a single draw, and tabulate results by study
+- [x] Inspect the alignments of FGNI and IRNM (no misalignment found; kept out of frequencies and reported separately)
 - [ ] Check the source studies for the "Other" (China) records
-- [ ] Final frequency table with 95% confidence intervals and a haplotype figure by region
+- [x] Frequency tables with 95% confidence intervals (by region, capped, and by study) and a haplotype figure by country
 - [ ] Multiple sequence alignment and phylogenetic tree coloured by haplotype
 - [ ] Optional: map the four residues onto a PfDHFR-TS structure (for example PDB 4DPH)
 - [ ] Clean the notebook so it reruns from top to bottom
@@ -130,6 +180,7 @@ Which of the four resistance mutations are present in public *pfdhfr* sequences,
 | File | Description |
 |------|-------------|
 | `01_pfdhfr_analysis.ipynb` | Analysis notebook (Google Colab) |
+| `haplotypes_by_country.png` | Stacked bar chart of haplotype composition by country |
 | `data/` | GenBank files (reference, isolates, expanded and by-country downloads) and the mutation tables generated by the notebook |
 | `LICENSE` | MIT |
 
@@ -146,6 +197,7 @@ Python, Biopython (Entrez, SeqIO, PairwiseAligner), pandas, statsmodels, matplot
 ## References
 
 - Yuthavong Y, et al. Malarial dihydrofolate reductase as a paradigm for drug development against a resistance-compromised target. *Proc Natl Acad Sci USA* 109:16823-16828 (2012). doi:10.1073/pnas.1204556109
+- Understanding the pyrimethamine drug resistance mechanism via combined molecular dynamics and dynamic residue network analysis. PubMed Central article PMC7070769 (describes the stepwise single, double, triple (N51I+C59R+S108N and C59R+S108N+I164L) and quadruple mutants).
 - Susceptibility of Southeast Asian *Plasmodium falciparum* isolates to P218. *Int J Antimicrob Agents* (2023), article 106838. Source study cited by the Stage 1 isolate records.
 
 ## About
